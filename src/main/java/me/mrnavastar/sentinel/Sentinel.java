@@ -13,7 +13,7 @@ public class Sentinel {
 
     public static void main(String[] args) throws IOException {
         if (args.length == 0) {
-            System.err.println("Usage: java -jar sentinel.jar <path-to-jar>");
+            System.out.println("Usage: java -jar sentinel.jar <path-to-jar> <jar-args>");
             System.exit(1);
         }
 
@@ -57,7 +57,7 @@ public class Sentinel {
         try (JarFile jar = new JarFile(jarFile)) {
             Manifest manifest = jar.getManifest();
             if (manifest == null) {
-                System.err.println("Manifest not found in JAR.");
+                System.err.println("No manifest found in JAR.");
                 System.exit(1);
             }
 
